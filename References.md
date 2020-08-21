@@ -1,0 +1,4 @@
+- [Vector 3 on Boardgamegeek](https://boardgamegeek.com/boardgame/4353/vector-3)
+- [Original Rules](https://www.spigames.net/PDFv3/Vector3Rules.pdf)
+- [Revised Rules by author / PlayThisThing](https://web.archive.org/web/20091215111938/http://playthisthing.com/vector-3)
+- [Revised rules by author / BoardGameGeek](https://boardgamegeek.com/filepage/39306/updated-rules-and-counters)
