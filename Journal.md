@@ -108,16 +108,16 @@ Note that MongoDB has created an _id field for the documents. If you don't speci
 
 ### Users
 
-| Users | Name | Description |
+| fields | Name | Description |
 |-|-|-|
 | uid | User ID | 1 ...
 | uname | User Name
 | email | 
 | avatar | url?
 
-### Open Games
+### GAMES
 
-| GAMES | Open | Closed | Tournament | Running | Completed | Archived | Notes |
+| fields | Open | Closed | Tournament | Running | Completed | Archived | Notes |
 |-|-|-|-|-|-|-|-|
 | gid                   |x|x|x|x|x|x
 | gname                 |x|x|x|x|x|x 
