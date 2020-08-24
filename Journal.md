@@ -117,10 +117,12 @@ Note that MongoDB has created an _id field for the documents. If you don't speci
 
 ### GAMES
 
+#### JGame Parameters
+
 | fields | Open | Closed | Tournament | Running | Completed | Archived | Notes |
 |-|-|-|-|-|-|-|-|
-| gid                   |x|x|x|x|x|x
-| gname                 |x|x|x|x|x|x 
+| gid                   |x|x|x|x|x|x| 1...
+| gname                 |x|x|x|x|x|x| Creator assigns name
 | uid[] (allows nulls)  |x|filled|filled|x|x|x| may change with replacements
 | creator (uid)         |x|x|x|x|x|x
 | create_timestamp      |x|x|x|x|x|x
@@ -129,4 +131,116 @@ Note that MongoDB has created an _id field for the documents. If you don't speci
 | turnaround_duration   |x|x|x|x|x|x| default: 1 day
 | min_players           |x|x|-|-|-|-
 | max_players           |x|-|-|-|-|-
+| max_turns             |x|x|x|x|-|-
+| random_positions      |x|x|x|-|-|-| randomly assign defend/attack positions to users
 
+#### Game Parameters
+
+| field | description |
+|-------|-------------|
+| positions | pid, pname, uid. Position 0 is defender, 1+ are attackers
+| ship_points | build points each player uses to buy ships
+| tech_points | tech points each player uses to buy tech
+
+#### Player Setup Information
+
+| field | setup | running | completed | description
+|-------|-------|---------|-----------|------
+| pid   |x|x|x| 1...
+| uid   |x|x|x| 1... (can change)
+| pname |x|x|x| red, blue, ...
+| mtech |x|x|x| maneuver tech level
+| ltech |x|x|x| laser tech level
+| (vp)  | |x|x| victory points
+| ready?|x|x|x| is system waiting on response from this player?
+| timeOfLastResponse |x|x|-| date player sent response
+| vacation_days      |-|x|-| number of late days/warnings remaining
+| vote_for_draw      |-|x|-| has player voted for a draw
+| vote_for_kick[]    |-|x|-| have other players voted to kick this player out
+
+#### Ship Setup Information
+
+| field | description |
+|-------|-------------|
+| sid   | 1...
+| owner | pid
+| class    | 6,9,12
+| modules  | type: laser|cargo|cabin
+| position | x,y,z
+
+
+
+#### Ship State (running game)
+
+| field | description |
+|-------|-------------|
+| sid   | 1...
+| name  | ship name (blue-1, blue-2, ...)
+| owner | pid
+| class        | 6,9,12
+| modules[]    | type: laser|cargo|cabin, status: ok|destroyed
+| position     | x,y,z
+| acceleration | x,y,z
+| maneuver-hits
+| warp-hits
+| power-hits
+
+#### CHART: Ship Classes - Learning Scenario (static table?)
+
+| field | description |
+|-------|-------------|
+| name  | 6-Pod Ship, 9-Pod Ship
+| cost  | 16, 32
+| max-warp-hits | 1, 2
+| max-maneuver-hits | 1, 2 
+| max-power-hits | 1, 2
+| acceleration_tech_table | [2,3,4,5], [2,2,3,4]
+| number_of_cabins        | 4, 5
+
+#### CHART: Laser Range Table
+
+    tohit = lookup(tech, range)
+
+| field | description |
+|-------|-------------|
+| tech  | 1:[1,2,3,4,5], 2:[2,4,6,8,10], 3:[3,6,9,12,15], 4:[4,8,12,16,20], 5:[5,10,15,10,20]
+
+#### CHART: Pod Destruction Table
+
+purely random.  No table needed
+
+#### CHART: Burn Component Table
+
+Calculated. No table needed
+
+#### CHART: Damage Table
+
+| _id | damage
+|-----|--------
+| 2   | 1/6 chance for destruction
+| 3   | Maneuver Hit
+| 4   | Pod
+| 5   | Pod
+| 6   | Pod
+| 7   | Pod
+| 8   | Pod
+| 9   | Pod
+| 10  | Pod
+| 11  | Warp Hit
+| 12  | Power Hit
+
+#### CHART: Torpedo Damage Table
+
+trivial: 2-7 destroys torpedo.  No chart needed
+
+
+| field
+
+#### CHART: Pod Classes - Learning Scenario (static table?)
+| field | description |
+|-------|-------------|
+| name  | Cargo, Cabin, Laser
+| cost  | 1,2,4
+
+#### CHART: Acceleration Table
+| 
