@@ -106,12 +106,15 @@ Note that MongoDB has created an _id field for the documents. If you don't speci
 
 ## What do I need in this database?
 
+###### Phases
+* m: minimal
+
 ### Users
 
 |Phase| fields | Name | Description |
 |-|-|-|-|
-|1| uid | User ID | 1 ...
-|1| uname | User Name
+|m| uid | User ID | 1 ...
+|m| uname | User Name
 | | email | 
 | | avatar | url?
 
@@ -119,83 +122,83 @@ Note that MongoDB has created an _id field for the documents. If you don't speci
 
 #### JGame Parameters
 
-| fields | Open | Closed | Tournament | Running | Completed | Archived | Notes |
-|-|-|-|-|-|-|-|-|
-| gid                   |x|x|x|x|x|x| 1...
-| gname                 |x|x|x|x|x|x| Creator assigns name
-| uid[] (allows nulls)  |x|filled|filled|x|x|x| may change with replacements
-| creator (uid)         |x|x|x|x|x|x
-| create_timestamp      |x|x|x|x|x|x
-| expire_timestamp      |x|x|x|x|x|x
-| started_timestamp     |x|x|x|x|x|x
-| turnaround_duration   |x|x|x|x|x|x| default: 1 day
-| min_players           |x|x|-|-|-|-
-| max_players           |x|-|-|-|-|-
-| max_turns             |x|x|x|x|-|-
-| random_positions      |x|x|x|-|-|-| randomly assign defend/attack positions to users
+| phase | fields | Open | Closed | Tournament | Running | Completed | Archived | Notes |
+|-|-|-|-|-|-|-|-|-|
+|m| gid                   |x|x|x|x|x|x| 1...
+| | gname                 |x|x|x|x|x|x| Creator assigns name
+|m| uid[] (allows nulls)  |x|filled|filled|x|x|x| may change with replacements
+| | creator (uid)         |x|x|x|x|x|x
+| | create_timestamp      |x|x|x|x|x|x
+| | expire_timestamp      |x|x|x|x|x|x
+| | started_timestamp     |x|x|x|x|x|x
+| | turnaround_duration   |x|x|x|x|x|x| default: 1 day
+| | min_players           |x|x|-|-|-|-
+| | max_players           |x|-|-|-|-|-
+| | max_turns             |x|x|x|x|-|-
+| | random_positions      |x|x|x|-|-|-| randomly assign defend/attack positions to users
 
 #### Game Parameters
 
-| field | description |
-|-------|-------------|
-| positions | pid, pname, uid. Position 0 is defender, 1+ are attackers
-| ship_points | build points each player uses to buy ships
-| tech_points | tech points each player uses to buy tech
+|phase| field | description |
+|-----|-------|-------------|
+| | positions | pid, pname, uid. Position 0 is defender, 1+ are attackers
+| | ship_points | build points each player uses to buy ships
+| | tech_points | tech points each player uses to buy tech
 
 #### Player Setup Information
 
-| field | setup | running | completed | description
-|-------|-------|---------|-----------|------
-| pid   |x|x|x| 1...
-| uid   |x|x|x| 1... (can change)
-| pname |x|x|x| red, blue, ...
-| mtech |x|x|x| maneuver tech level
-| ltech |x|x|x| laser tech level
-| (vp)  | |x|x| victory points
-| ready?|x|x|x| is system waiting on response from this player?
-| timeOfLastResponse |x|x|-| date player sent response
-| vacation_days      |-|x|-| number of late days/warnings remaining
-| vote_for_draw      |-|x|-| has player voted for a draw
-| vote_for_kick[]    |-|x|-| have other players voted to kick this player out
+| phase | field | setup | running | completed | description
+|-------|-------|-------|---------|-----------|------
+|m| pid   |x|x|x| 1...
+|m| uid   |x|x|x| 1... (can change)
+|m| pname |x|x|x| red, blue, ...
+| | mtech |x|x|x| maneuver tech level
+| | ltech |x|x|x| laser tech level
+|m| (vp)  | |x|x| victory points
+|m| ready?|x|x|x| is system waiting on response from this player?
+| | timeOfLastResponse |x|x|-| date player sent response
+| | vacation_days      |-|x|-| number of late days/warnings remaining
+| | vote_for_draw      |-|x|-| has player voted for a draw
+| | vote_for_kick[]    |-|x|-| have other players voted to kick this player out
 
 #### Ship Setup Information
 
-| field | description |
-|-------|-------------|
-| sid   | 1...
-| owner | pid
-| class    | 6,9,12
-| modules  | type: laser|cargo|cabin
-| position | x,y,z
+| phase | field | description |
+|-------|-------|-------------|
+|m| sid   | 1...
+|m| owner | pid
+| | class    | 6,9,12
+| | modules  | type: laser|cargo|cabin
+| | position | x,y,z
 
 
 
 #### Ship State (running game)
 
-| field | description |
-|-------|-------------|
-| sid   | 1...
-| name  | ship name (blue-1, blue-2, ...)
-| owner | pid
-| class        | 6,9,12
-| modules[]    | type: laser|cargo|cabin, status: ok|destroyed
-| position     | x,y,z
-| acceleration | x,y,z
-| maneuver-hits
-| warp-hits
-| power-hits
+| phase | field | description |
+|-------|-------|-------------|
+|m| sid   | 1...
+| | name  | ship name (blue-1, blue-2, ...)
+|m| owner | pid
+| | class        | 6,9,12
+|m| modules[]    | type: laser|cargo|cabin, status: ok|destroyed
+|m| position     | x,y,z
+|m| acceleration | x,y,z
+|m| maneuver-hits
+|m| warp-hits
+|m| power-hits
 
 #### CHART: Ship Classes - Learning Scenario (static table?)
 
-| field | description |
-|-------|-------------|
-| name  | 6-Pod Ship, 9-Pod Ship
-| cost  | 16, 32
-| max-warp-hits | 1, 2
-| max-maneuver-hits | 1, 2 
-| max-power-hits | 1, 2
-| acceleration_tech_table | [2,3,4,5], [2,2,3,4]
-| number_of_cabins        | 4, 5
+| phase | field | description |
+|-------|-------|-------------|
+|       | name  | 6-Pod Ship, 9-Pod Ship
+|       | cost  | 16, 32
+|       | max-warp-hits | 1, 2
+|       | max-maneuver-hits | 1, 2 
+|       | max-power-hits | 1, 2
+|       | acceleration_tech_table | [2,3,4,5], [2,2,3,4]
+|       | number_of_cabins        | 4, 5
 
 #### CHART: Laser Range Table
 
