@@ -100,7 +100,7 @@ Note that MongoDB has created an _id field for the documents. If you don't speci
        ]
     )
 
-## [Auto Increment ID](https://docs.mongodb.com/v3.0/tutorial/create-an-auto-incrementing-field/)
+## [Auto Increment ID](N/)
 
 # 2020-08-23
 
@@ -246,4 +246,71 @@ trivial: 2-7 destroys torpedo.  No chart needed
 | cost  | 1,2,4
 
 #### CHART: Acceleration Table
-| 
+ 
+
+## User Table Implementation
+#### steps
+1. Create table
+2. Implement auto-increment
+3. Implement create new user server procedure
+4. Implement create new user client procedure
+
+#### Create table
+
+    use space1999
+    db.users.insert({ _id: 1, name: "Jim" })
+
+#### Implement auto-increment
+
+##### Install Mongo PHP Support
+
+The PHP driver consists of two components, the MongoDB extension and library.
+
+The extension provides a low-level API and mainly serves to integrate libmongoc and libbson with PHP.
+
+
+
+* [MongoDB PHP Driver](https://docs.mongodb.com/drivers/php/)
+* [Installing the MongoDB PHP Driver with PECL](https://www.php.net/manual/en/mongodb.installation.pecl.php)
+* [Installation of PECL extensions](https://www.php.net/manual/en/install.pecl.php)
+* [How to Install the MongoDB PHP Driver (Extension) on CentOS 6](https://www.liquidweb.com/kb/how-to-install-the-mongodb-php-driver-extension-on-centos-6/)
+* [Install MongoDB driver in Cent os 7 with php7.1](https://stackoverflow.com/questions/46276978/install-mongodb-driver-in-cent-os-7-with-php7-1)
+* [Download Composer](https://getcomposer.org/download/)
+
+    dnf install php-pear php-devel
+    pecl channel-update pecl.php.net
+    pecl install mongo
+      pecl/mongo requires PHP (version >= 5.3.0, version <= 5.99.99), installed version is 7.2.24
+    pecl install mongodb
+      You should add "extension=mongodb.so" to php.ini
+    echo "extension=mongodb.so" >> /etc/php.d/40-mongodb.ini
+    php create_user.php
+      PHP Warning:  Cannot load module 'mongodb' because required module 'json' is not loaded in Unknown on line 0
+
+
+https://docs.mongodb.com/drivers/php/
+
+    php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    php -r "if (hash_file('sha384', 'composer-setup.php') === '8a6138e2a05a8c28539c9f0fb361159823655d7ad2deecb371b04a83966c61223adc522b0189079e3e9e277cd72b8897') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+    php composer-setup.php
+    php -r "unlink('composer-setup.php');"
+    mv composer.phar /usr/local/bin/composer
+
+###### examples
+    $collection = $client->space1999->users;
+    $result = $collection->insertOne( [ '_id' => 2, 'name' => 'Mark' ] );
+    db.users.remove({"name" : "Mark"})
+    db.users.deleteOne({"name" : "Mark"})
+    db.users.find()
+
+
+## Mongo Stored Javascript is Garbage
+
+This
+    $result = $table->insertOne( [ '_id' => 'nextid("users")', 'name' => 'Kirk' ] );
+produces this:
+    { "_id" : "nextid(\"users\")", "name" : "Kirk" }
+
+* Stored Javascript cannot work with "Shards"
+* Stored Javascript cannot work with SELinux
+* Stored Javascript is not fast
