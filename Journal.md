@@ -108,12 +108,12 @@ Note that MongoDB has created an _id field for the documents. If you don't speci
 
 ### Users
 
-| fields | Name | Description |
-|-|-|-|
-| uid | User ID | 1 ...
-| uname | User Name
-| email | 
-| avatar | url?
+|Phase| fields | Name | Description |
+|-|-|-|-|
+|1| uid | User ID | 1 ...
+|1| uname | User Name
+| | email | 
+| | avatar | url?
 
 ### GAMES
 
