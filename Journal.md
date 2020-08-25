@@ -314,3 +314,10 @@ produces this:
 * Stored Javascript cannot work with "Shards"
 * Stored Javascript cannot work with SELinux
 * Stored Javascript is not fast
+
+# 2020-08-24
+* create_user.php implemented
+* cleared commands
+* getusers.php implemented
+* create_game.php implemented
+*
