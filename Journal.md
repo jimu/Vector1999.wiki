@@ -320,4 +320,11 @@ produces this:
 * cleared commands
 * getusers.php implemented
 * create_game.php implemented
-*
+* login.php implemented
+
+#2020-08-26
+* After powerloss, needed to "reset" windows 10, and troubleshoot mongod SELinux issue
+* Implemented joingame.php
+  - https://docs.mongodb.com/php-library/v1.2/reference/method/MongoDBCollection-updateOne/
+  - [MongoDB\Model\BSONArray](https://docs.mongodb.com/php-library/v1.2/reference/bson/)
+  - starting to use doxygen comments
