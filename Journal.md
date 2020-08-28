@@ -328,3 +328,32 @@ produces this:
   - https://docs.mongodb.com/php-library/v1.2/reference/method/MongoDBCollection-updateOne/
   - [MongoDB\Model\BSONArray](https://docs.mongodb.com/php-library/v1.2/reference/bson/)
   - starting to use doxygen comments
+
+#2020-08-27
+* Unity was receiving empty results from joingame.php. No errors in Unity.  However when I checked the httpd access log, I saw the server was returning error 500.  The PHP script had a syntax error.  TIL, a PHP syntax error and 500 response are not unity errors. I should check the HTTP response code and not assume an error was returned
+* getgame.php
+* getuser.php
+* php unittest for getgame and getuser
+
+## Start Game
+How do I transition from a game seeking players to actually starting a game?  These activities must be implemented:
+* Owner commands "start game"
+* Server verifies suitable users are available to actually start the game
+* The game state for users changes from "seeking players/start pending" to "waiting for your startup information" and "play confirmation"
+* Once all players have confirmed availability, an official start time is recorded.  Game needs to now collect start turn or 1st turn
+### Future steps
+* Random positions (players) are distributed to the users
+* Start Notifications are sent to all users, including game parameters and their position, and how to proceed
+* Game starts once all players have confirmed willingness to proceed
+* Confirmation might include setup information (ship purchases, tech purchases). Not in minimal game!
+* Ignore start turn and ship/tech purchases for minimal game
+* Ignore confirmations for minimal game
+
+### Game Statuses
+1) open - game created and filling roster [created set].   Invites can be sent
+1a) closed - game awaiting invited player joins. Invites can be sent
+2) starting - game started [started set] and awaiting confirmation from all players.  Not too late to replace players with inactives
+3) active - game running
+4) finished - game won/drawn
+5) expired - game deadline exceeded
+6) archived - game removed from active lists
