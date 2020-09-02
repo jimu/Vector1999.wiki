@@ -357,3 +357,17 @@ How do I transition from a game seeking players to actually starting a game?  Th
 4) finished - game won/drawn
 5) expired - game deadline exceeded
 6) archived - game removed from active lists
+
+# 2020-09-02
+* refactor php code
+* complete test suite
+* drive test suite with test-database
+* getturn(): 
+  - [ ] related-use-cases
+  - [ ] data-structures
+  - [ ] mongo-document
+  - [ ] php-inc
+  - [ ] php-interface
+  - [ ] unity-data-structures
+  - [ ] unity-cli
+  - [ ] unity-gui
