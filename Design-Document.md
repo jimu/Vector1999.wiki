@@ -47,4 +47,13 @@ Asynchronous turn-based strategy game. 2+ players plot moves simultaneously and 
 
 - Run turn
 - Send results to subscribers
-- 
+
+### Player Representation
+  - Play and Replay players could be represented in two ways:
+  - promote a psudo-history feel to it.  Therefore, usernames and email address will not be a prominent part of turn reports.  It will be "The Evil Red Empire" vs. "Rebellion"
+  - promote an authentic tournament representation of the match:  "User234221" vs "bobjohnson"
+  - position first: "White (Fischer) vs Black (Kasparov)"
+  - player first: "Fischer (white) vs Kasparov (black)
+  - Allow players to name their positions: 
+  - Always include position: "White vs White") White player could name himself Black
+  - None of these options require user.name.   However, it's convenient to have player.name DEFAULT to user.name
