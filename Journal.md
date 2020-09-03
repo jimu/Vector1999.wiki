@@ -363,7 +363,7 @@ How do I transition from a game seeking players to actually starting a game?  Th
 * complete test suite
 * drive test suite with test-database
 * getturn(): 
-  - [ ] related-use-cases
+  - [x] related-use-cases
   - [ ] data-structures
   - [ ] mongo-document
   - [ ] php-inc
@@ -371,3 +371,90 @@ How do I transition from a game seeking players to actually starting a game?  Th
   - [ ] unity-data-structures
   - [ ] unity-cli
   - [ ] unity-gui
+
+## Get Turn Use Cases:
+  - Owning player fetches a turn from a current game.  server returns partial-data from the most recent turn that has been on this game.  The turn includes feedback for all viewable commands he performed and those not hidden from him by the other players and the turn-generator.  In the case of v99, there is no hidden mechanics so all players see all actions.  
+Note:  This suggests that the "turn-generator" could be considered an actor (system) that executes commands just like the players do.  Players execute MOVE and FIRE orders, the system resolves the results of that action.   This works well for the implementation of the playback system:
+    - Alpha-1 FIRES at Beta-2 (draw laser), show distance, show to-hit chart, highlight row-column, show-schematic
+    - System ROLLS 2 and 6 = 8, highlight result cell (hit), draw explosion on Beta-2 3D ship, show damage-type chart, highlight row-column, show Beta-2 schematic
+    - System ROLLS 3 and 4 = 7, highlight result cell (pod), show pod chart, highlight row-column, highlight pods on Beta-2 schematic
+    - System ROLLS 1 and 2, highlight result cell (pod-2), update pod on Beta-2 schematic with animation
+    - Close chart and schematic. show next command
+  - TICKLE Spectator fetches a replay game.  server returns complete-data from game and all turns. Then as above, but turn track indicator shows current player if appropriate
+  - TICKLE Owning player rewinds game to previous turns.  Server returns missing turns. playback as above, but keep playback as a process that minimizes turn boundaries if appropriate (laser squad nemesis did not pause between 10-second turn intervals)
+  - TICKLE Owning player set up phase. Purchase tech, design ships, place ships
+
+### minimal-implementation
+  - All the above activities can be command line displays.  user can walk through turn-replay by using Next command, start replay one turn back by using prevturn command, so I should implement Next, Prev, NextTurn, PrevTurn, Rewind, and ForwardToEnd/Current/Exit-Replay
+  - Even more minimal is just returning the replay json data.  The dev-user can interpret the results from that.
+
+### Get Turn data-structures
+  - Minimal imp must show turn results including die rolls.  Just displaying next turn results without context isn't sufficient to represent minimal gameplay.  We need to show how we got there. For example, was the ship destroyed by rolling 1-1-1 or by losing all it's pods?
+
+#### Initial GetTurn
+  - Contains no replay
+  - Contains ships and players, except players are attached to game itself?
+  - Data needed for Setup turn report
+    - Player information (user data could be hidden if anonymous game), So Red with 0 vp, Blue with 0vp, [Green with 0vp...]
+      - pid, pname, pcolor, [uid, uname (for this turn)].
+    - Player.name: see [Design-Player Representation](https://github.com/jimu/Vector1999/wiki/Design-Document#Player-Representation)
+  - getgame returns game.name game.players:[]  (should be game.users since these are uids)
+  - getturn(gid,uid) === getturn(gid,uid,-1) where -1 indicates last turn and 0 indicates setup turn:
+    - players[]
+      - pid
+      - uid
+      - pname (e.g., default: "KBell", custom: Churchhill)
+      - ptitle (e.g., "England", later "England (eliminated)")
+    - beginning gamestate
+      - ships[]: owner, position, velocity, state
+      - players[]: uid, vp, pname, ptitle
+      - actions[]
+    - ending gamestate
+      - ships[]: owner, position, velocity, state
+      - players[]: uid, vp, pname, ptitle
+      ending gamestate *should* be identical to beinning-gamestate + actions.  However, it should differ in:
+      - it might be pruned by eliminating:
+        - dead ships
+        - all actions[]
+#### example getturn json response
+##### turn 0 (setup)
+```
+{result: ok,
+   game: {_id: 1, owner: 1, status: ACTIVE, players:[1,2],
+   turn: {
+     _id: {alsdfjalfd},
+     gid: 1,
+     pid: 1,
+     turn: 0,
+     ships: [
+       {id:1, name:Alpha-1, owner:1, class:6, warp:1, manu:1, power:1, pods:[{type:laser,status:ok},{type:laser,status:ok},{type:cabin,status:ok},{type:cabin,status:ok},{type:cabin,status:ok},{type:cabin,status:ok}], position: [1,2,3], velocity: [1,2,3]},
+       {id:2, name:Beta-1,  owner:2, class:6, warp:1, manu:1, power:1, pods:[{type:laser,status:ok},{type:laser,status:ok},{type:cabin,status:ok},{type:cabin,status:ok},{type:cabin,status:ok},{type:cabin,status:ok}], position: [1,2,3], velocity: [1,2,3]}
+     ],
+     actions: []
+}```
+
+##### turn 1
+*both players have accelerated and fired lasers at each other*
+```
+{result: ok,
+  game: {_id: 1, creator: 1, status: ACTIVE, players:[1,2],
+  turn: {
+    _id: GUID,
+    gid: 1,
+    pid: 1, (no hidden movement, so 2 is same)
+    turn: 1,
+    ships: [ *** same as above because there were no actions *** ]
+    actions: [
+      {type: ACCELERATE, sid: 1, vector: [1,1,0], status: OK},
+      {type: ACCELERATE, sid: 2, vector: [-1,0,0], status: OK},
+      {type: FIRE0, sid: 1, targetSid: 2, toHitRoll: [1,6], damageRoll: [3,4], podRoll: [1,2], result: {type:DESTROY_POD, sid:2, pod:2}},
+      {type: FIRE, sid: 1, targetSid: 2, distance: 3.2, action:SHOW_CHART_TOHIT, hilight_column:2, hilight_row:1, prompt: "To Hit (2d6): 7 or less"},
+      {type: FIRE_HIT, sid:1, targetSid: 2, dice:[1,6], result:HIT, action:SHOW_CHART_DAMAGE, hilight_column:2, hilight_row:1, prompt: "Roll for damage location"},
+      {type: FIRE_HITLOC, sid:1, targetSid: 2, dice:[3,4], result:POD, action:SHOW_CHART_POD, hilight_column:1, prompt: "Roll for pod"},
+      {type: FIRE_HITPOD, sid:1, targetSid: 2, dice:[1,2], result:POD2, action:DESTROY_POD}
+    ]
+       
+    -
+
+     actions[]
+       - 
