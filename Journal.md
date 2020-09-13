@@ -458,3 +458,9 @@ Note:  This suggests that the "turn-generator" could be considered an actor (sys
 
      actions[]
        - 
+#2020-09-12
+## mongo/express/node
+  - Tutorial: https://www.codementor.io/@olatundegaruba/nodejs-restful-apis-in-10-minutes-q0sgsfhbd
+  - Tutorial: https://www.toptal.com/nodejs/secure-rest-api-in-nodejs
+  - web api https://arwes.dev/api  
+![Web Theme](https://i.imgur.com/T1EDb3L.png)
