@@ -448,19 +448,26 @@ Note:  This suggests that the "turn-generator" could be considered an actor (sys
       {type: ACCELERATE, sid: 1, vector: [1,1,0], status: OK},
       {type: ACCELERATE, sid: 2, vector: [-1,0,0], status: OK},
       {type: FIRE0, sid: 1, targetSid: 2, toHitRoll: [1,6], damageRoll: [3,4], podRoll: [1,2], result: {type:DESTROY_POD, sid:2, pod:2}},
-      {type: FIRE, sid: 1, targetSid: 2, distance: 3.2, action:SHOW_CHART_TOHIT, hilight_column:2, hilight_row:1, prompt: "To Hit (2d6): 7 or less"},
-      {type: FIRE_HIT, sid:1, targetSid: 2, dice:[1,6], result:HIT, action:SHOW_CHART_DAMAGE, hilight_column:2, hilight_row:1, prompt: "Roll for damage location"},
-      {type: FIRE_HITLOC, sid:1, targetSid: 2, dice:[3,4], result:POD, action:SHOW_CHART_POD, hilight_column:1, prompt: "Roll for pod"},
-      {type: FIRE_HITPOD, sid:1, targetSid: 2, dice:[1,2], result:POD2, action:DESTROY_POD}
-    ]
-       
-    -
+      {type: FIRE, sid: 1, targetSid: 2, distance: 3.2, action:SHOW_CHART_TOHIT, hilightColumn:2, hilightRow:1, prompt: "To Hit (2d6): 7 or less"},
+      {type: FIRE_HIT, sid:1, targetSid: 2, dice:[1,6], result:HIT, action:SHOW_CHART_DAMAGE, hilightColumn:2, hilightRow:1, prompt: "Roll for damage location"},
+      {type: FIRE_HITLOC, sid:1, targetSid: 2, dice:[3,4], result:POD, action:SHOW_CHART_POD, hilightColumn:1, prompt: "Roll for pod"},
+      {type: FIRE_HITPOD, sid:1, targetSid: 2, dice:[1,2], result:POD2, action:DESTROY_POD},
 
-     actions[]
-       - 
-#2020-09-12
-## mongo/express/node
-  - Tutorial: https://www.codementor.io/@olatundegaruba/nodejs-restful-apis-in-10-minutes-q0sgsfhbd
-  - Tutorial: https://www.toptal.com/nodejs/secure-rest-api-in-nodejs
-  - web api https://arwes.dev/api  
-![Web Theme](https://i.imgur.com/T1EDb3L.png)
+      {type: FIRE, sid: 2, targetSid: 1, distance: 3.2, action:SHOW_CHART_TOHIT, hilight_column:2, hilight_row:1, prompt: "To Hit (2d6): 7 or less"},
+      {type: FIRE_HIT, sid:2, targetSid: 1, dice:[4,6], result:MISS}
+    ]
+  }
+}```
+
+###### Features needed to implement above
+* [ ] command getturn `getturn game1` (requires log in)
+* [ ] command (n)ext - `n` (requires getturn)
+* [ ] command (p)rev - `p` (requires getturn)
+* [ ] command (exit) replay `exit` (requires getturn)
+* [ ] command replay - `replay` (requires getturn)
+* [ ] order accelerate - `order accelerate alpha-1 1 1 0` (requires getturn)
+* [ ] order fire - `order fire alpha-1 beta-2` (requires getturn)
+* [ ] order message - `message "hi there"` (requires getturn)
+* [ ] command submit_orders `submit` (requires getturn)
+
+#
