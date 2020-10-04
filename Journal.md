@@ -1,3 +1,8 @@
+# Resources
+
+* [ps ui mockup](https://user-content.gitter-static.net/f50faa828b57dc890f0bbc38423c74e89469673b/68747470733a2f2f692e696d6775722e636f6d2f6e7052573949422e706e67)
+* [unity](https://user-content.gitter-static.net/23c6166fecbb082620c5b1106ef941a6ecf06dd6/68747470733a2f2f692e696d6775722e636f6d2f546b486a67386d2e706e67)
+* [Vector3 Rules](file:///U:/Vector1999/media/vector3_rules.pdf)
 # 2020-08-22
 
 ## create database
@@ -619,3 +624,7 @@ Problem:
 
 solution:
     https://parceljs.org/hmr.html#safe-write                                          
+
+# 2020-09-27
+
+* mixing svg and tables is a mistake.  The coordinates are all messed up.  I still cant find a reasonable way of converting svg coordinates to table cell coordinates.  This would be much easier if all rendering was done in canvas or svg.  This is javascript DOM hell.
